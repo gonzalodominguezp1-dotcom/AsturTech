@@ -1,6 +1,6 @@
 /* ==========================================================================
    AsturTech — estilos globales
-   Estilo "taller local": papel cálido, tinta oscura, azul Cantábrico y un
+   Estilo "taller local": azul claro, tinta oscura, azul Cantábrico y un
    acento naranja. Sin degradados ni animaciones de relleno: tipografía,
    espacio y datos reales (precios, teléfono, zonas).
    Tipografías: Bricolage Grotesque (titulares) + Instrument Sans (texto).
@@ -11,11 +11,11 @@
   --ink-2: #24333f;
   --body: #3b4650;
   --muted: #6a737b;
-  --line: #e2ddd2;
-  --line-strong: #cfc8b9;
-  --paper: #f6f4ef;
+  --line: #dae2ed;
+  --line-strong: #c2cedd;
+  --paper: #edf3fb;
   --bg: #ffffff;
-  --bg-alt: #f6f4ef;
+  --bg-alt: #edf3fb;
   --blue: #2a6fdb;
   --blue-dark: #1d55ad;
   --blue-soft: #e8f0fc;
@@ -107,7 +107,7 @@ address { font-style: normal; }
 /* ---------- Cabecera ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50; height: var(--header-h);
-  background: rgb(246 244 239 / 94%);
+  background: rgb(237 243 251 / 94%);
   border-bottom: 1px solid var(--line); transition: box-shadow .2s;
 }
 /* El desenfoque va en un pseudo-elemento: si estuviera en .site-header,
@@ -168,7 +168,7 @@ address { font-style: normal; }
 }
 
 /* ---------- Portada ---------- */
-.hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 7vw, 5.5rem); background: var(--paper); border-bottom: 1px solid var(--line); }
+.hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 7vw, 5.5rem); background: linear-gradient(180deg, #e4edfa, #f2f6fc); border-bottom: 1px solid var(--line); }
 .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .hero h1 { max-width: 13ch; }
 .hero h1 em { font-style: normal; color: var(--blue); }
@@ -422,7 +422,7 @@ a.contact-item:hover { color: var(--ink); border-color: var(--ink); }
   .mobile-bar {
     position: fixed; inset: auto 0 0 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
     padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom));
-    background: rgb(246 244 239 / 96%); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    background: rgb(237 243 251 / 96%); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
   }
   .mobile-bar .btn { padding: .8rem; }
   body { padding-bottom: 76px; }
