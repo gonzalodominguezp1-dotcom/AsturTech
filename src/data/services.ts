@@ -20,6 +20,8 @@ export interface Service {
   /** Aviso destacado encima de los precios (p. ej. oferta de lanzamiento). */
   highlight?: string;
   faqHeading?: string;
+  /** Estilo visual propio de la página (clase theme-<nombre> en <body>). */
+  theme?: 'coral';
 }
 
 export const services: Record<string, Service> = {

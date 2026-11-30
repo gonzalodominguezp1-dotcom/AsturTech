@@ -9,6 +9,7 @@ export const otherServices: Record<string, Service> = {
   coanfitrion: {
     path: '/coanfitrion-airbnb',
     icon: 'key',
+    theme: 'coral',
     nav: 'Airbnb',
     card_title: 'Co-anfitrión Airbnb',
     card_text: 'Gestionamos tu piso o casa turística en Villaviciosa, Tazones y Gijón: anuncio, huéspedes, precios, check-in y limpieza.',

@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Tema "coral" para la página de co-anfitrión.
+   Inspirado en el estilo de las plataformas de alquiler vacacional (fondo
+   blanco, coral cálido, tarjetas muy redondeadas, botones tipo píldora), pero
+   con colores y textos propios: no usa logotipos ni marcas de terceros.
+   Solo afecta al contenido de la página (main); cabecera y pie son los de AsturTech.
+   ========================================================================== */
+
+.theme-coral {
+  --c-coral: #e8475f;
+  --c-coral-dark: #c42f49;
+  --c-coral-soft: #fff0f2;
+  --c-ink: #222222;
+  --c-text: #4a4a4a;
+  --c-muted: #717171;
+  --c-line: #ebebeb;
+  --c-sand: #f7f7f7;
+}
+
+/* Cabecera de la página */
+.theme-coral main .page-hero {
+  color: var(--c-text);
+  background: linear-gradient(180deg, var(--c-coral-soft), #fff 85%);
+  border-bottom: 0;
+}
+.theme-coral main .page-hero::before,
+.theme-coral main .tech-bg { display: none; }
+.theme-coral main .page-hero h1 { color: var(--c-ink); }
+.theme-coral main .page-hero .hero-lead { color: var(--c-text); }
+.theme-coral main .page-hero-icon {
+  color: #fff; background: var(--c-coral); border: 0; border-radius: 50%;
+  box-shadow: 0 10px 24px -10px rgb(232 71 95 / 60%);
+}
+.theme-coral main .breadcrumbs a { color: var(--c-muted); }
+.theme-coral main .breadcrumbs a:hover, .theme-coral main .breadcrumbs [aria-current] { color: var(--c-ink); }
+.theme-coral main .breadcrumbs li + li::before { color: #c8c8c8; }
+
+/* Tipografía y textos */
+.theme-coral main h1, .theme-coral main h2, .theme-coral main h3, .theme-coral main .h3,
+.theme-coral main .price, .theme-coral main .eyebrow, .theme-coral main .btn {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+.theme-coral main h1, .theme-coral main h2 { letter-spacing: -0.02em; }
+.theme-coral main { color: var(--c-text); }
+.theme-coral main a:not(.btn):not(.card-link):not(.chip) { color: var(--c-ink); }
+.theme-coral main .eyebrow { color: var(--c-coral); letter-spacing: .06em; }
+.theme-coral main .eyebrow::before { content: none; }
+
+/* Botones tipo píldora */
+.theme-coral main .btn { border-radius: 999px; }
+.theme-coral main .btn-primary, .theme-coral .cta-band .btn-light {
+  color: #fff; background: var(--c-coral); border-color: transparent; box-shadow: none;
+}
+.theme-coral main .btn-primary:hover, .theme-coral .cta-band .btn-light:hover { color: #fff; background: var(--c-coral-dark); }
+.theme-coral main .btn-ghost { color: var(--c-ink); background: #fff; border: 1.5px solid var(--c-ink); }
+.theme-coral main .btn-ghost:hover { color: var(--c-ink); background: var(--c-sand); }
+
+/* Secciones */
+.theme-coral main .section-alt { background: var(--c-sand); background-image: none; }
+
+/* Tarjetas redondeadas */
+.theme-coral main .card {
+  border-radius: 20px; border: 1px solid var(--c-line); background: #fff;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 8%);
+}
+.theme-coral main .card::after { content: none; }
+.theme-coral main .card p { color: var(--c-muted); }
+.theme-coral main .card-icon {
+  display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  color: var(--c-coral); background: var(--c-coral-soft); box-shadow: none;
+}
+.theme-coral main .card-icon .icon { width: 24px; height: 24px; }
+.theme-coral main .card-link:hover { border-color: var(--c-line); box-shadow: 0 12px 28px rgb(0 0 0 / 14%); transform: translateY(-2px); }
+.theme-coral main .card-more, .theme-coral main .card-more .icon { color: var(--c-ink); }
+
+/* Planes y precios */
+.theme-coral main .price-table { border-radius: 20px; border: 1px solid var(--c-line); box-shadow: 0 6px 16px rgb(0 0 0 / 8%); }
+.theme-coral main .price-row + .price-row { border-top-color: var(--c-line); }
+.theme-coral main .price-row strong { color: var(--c-ink); }
+.theme-coral main .price-row small { color: var(--c-muted); }
+.theme-coral main .price { color: var(--c-coral); font-weight: 800; font-size: 1.3rem; }
+.theme-coral main .price-highlight {
+  border-radius: 16px; border: 0; background: var(--c-coral); color: #fff; font-weight: 600;
+}
+.theme-coral main .price-highlight .icon { color: #fff; fill: #fff; }
+.theme-coral main .form-note { color: var(--c-muted); }
+
+/* Zonas */
+.theme-coral main .chip { border-radius: 999px; border: 1px solid var(--c-line); color: var(--c-ink); background: #fff; }
+.theme-coral main .chip .icon { color: var(--c-coral); }
+.theme-coral main span.chip:hover { border-color: var(--c-line); color: var(--c-ink); }
+
+/* Preguntas frecuentes */
+.theme-coral main .faq { border-top: 0; gap: .75rem; }
+.theme-coral main .faq details { border: 1px solid var(--c-line); border-radius: 16px; background: #fff; }
+.theme-coral main .faq summary { padding: 1.1rem 1.25rem; color: var(--c-ink); }
+.theme-coral main .faq details p { padding: 0 1.25rem 1.25rem; }
+
+/* Llamada final */
+.theme-coral .cta-band { background: var(--c-ink); color: #ddd; }
+.theme-coral .cta-band::before, .theme-coral .cta-band .tech-bg { display: none; }
+.theme-coral .cta-band .btn { border-radius: 999px; }

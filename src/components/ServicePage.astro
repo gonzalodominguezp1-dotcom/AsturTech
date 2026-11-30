@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/theme-coral.css';
 import Icon from './Icon.astro';
 import PageHero from './PageHero.astro';
 import FeatureCards from './FeatureCards.astro';
@@ -27,6 +28,7 @@ const priceBlocks = [{ title: '', prices: s.prices, note: s.priceNote }, ...(s.e
   title={s.title}
   description={s.description}
   crumbs={crumbs}
+  bodyClass={s.theme ? `theme-${s.theme}` : undefined}
   schema={[serviceSchema(s.card_title, s.description, s.path, s.areas ?? ['Gijón', 'Villaviciosa', 'Asturias']), faqPage(s.faqs)]}
 >
   <PageHero icon={s.icon} title={s.h1} lead={s.lead} crumbs={crumbs}>
