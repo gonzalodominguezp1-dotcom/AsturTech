@@ -74,7 +74,7 @@ const priceBlocks = [{ title: '', prices: s.prices, note: s.priceNote }, ...(s.e
       <h2 class="section-title">Dónde ofrecemos este servicio</h2>
       <div class="chips">
         {s.zones
-          ? s.zones.map((z) => <span class="chip"><Icon name="map-pin" class="icon icon-sm" /> {s.nav} en {z}</span>)
+          ? s.zones.map((z) => <span class="chip"><Icon name="map-pin" class="icon icon-sm" /> {s.card_title} en {z}</span>)
           : Object.values(locations).map((l) => (
               <a class="chip" href={l.path}><Icon name="map-pin" class="icon icon-sm" /> {s.nav} en {l.name}</a>
             ))}

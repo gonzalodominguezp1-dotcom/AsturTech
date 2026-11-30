@@ -71,14 +71,9 @@ const current = (href: string) => (href === path ? 'page' : undefined);
           {Object.values(services).map((s) => (
             <li><a href={s.path} aria-current={current(s.path)}>{s.nav}</a></li>
           ))}
-          <li class="has-sub">
-            <button type="button" aria-expanded="false" data-sub-toggle>Más servicios <Icon name="chevron" class="icon icon-sm" /></button>
-            <ul class="sub">
-              {Object.values(otherServices).map((s) => (
-                <li><a href={s.path} aria-current={current(s.path)}>{s.nav}</a></li>
-              ))}
-            </ul>
-          </li>
+          {Object.values(otherServices).map((s) => (
+            <li><a href={s.path} aria-current={current(s.path)}>{s.nav}</a></li>
+          ))}
           <li class="has-sub">
             <button type="button" aria-expanded="false" data-sub-toggle>Zonas <Icon name="chevron" class="icon icon-sm" /></button>
             <ul class="sub">

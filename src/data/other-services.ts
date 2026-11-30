@@ -1,62 +1,15 @@
 /**
  * Otros servicios (no informáticos). Usan la misma plantilla que los servicios,
  * pero no se mezclan con las páginas de zona "Informático en …".
- * Precios: jardinería (nov. 2026, algo por debajo de la media de Gijón/Oviedo) y
- * co-anfitrión (plan de nov. 2026, por debajo de Hosteam y beBalmy).
+ * Precios de co-anfitrión: plan de nov. 2026, por debajo de Hosteam y beBalmy.
  */
 import type { Service } from './services';
 
 export const otherServices: Record<string, Service> = {
-  jardineria: {
-    path: '/jardineria-villaviciosa-gijon',
-    icon: 'leaf',
-    nav: 'Jardinería',
-    card_title: 'Jardinería y desbroce de fincas',
-    card_text: 'Corte de césped, poda de setos, desbroce de fincas y mantenimiento de jardines en Villaviciosa, Gijón y alrededores.',
-    title: 'Jardinero en Villaviciosa y Gijón | Desbroce de fincas y mantenimiento de jardines',
-    description: 'Jardinero en Villaviciosa, Gijón y alrededores: corte de césped, poda de setos, desbroce de fincas y mantenimiento mensual de jardines. Precios claros con IVA incluido.',
-    h1: 'Jardinería y desbroce de fincas en Villaviciosa y Gijón',
-    lead: 'Cortamos el césped, podamos los setos y desbrozamos tu finca, con maquinaria propia y precio cerrado antes de empezar. Visitas sueltas o mantenimiento mensual sin permanencia.',
-    intro: [
-      'En Asturias la hierba no da tregua: con la lluvia, un prado o un jardín se pone imposible en pocas semanas. Nos encargamos de que tu jardín, tu finca o la casa del pueblo estén siempre presentables, tanto si vives en ella como si solo vienes los fines de semana o la tienes alquilada.',
-      'Trabajamos en Villaviciosa, Gijón y concejos cercanos como Colunga, Cabranes, Sariego, Nava y Siero. Llevamos nuestras propias herramientas (cortacésped, desbrozadora y cortasetos), así que solo tienes que decirnos qué necesitas y cuándo te viene bien.',
-    ],
-    features: [
-      { icon: 'leaf', title: 'Corte de césped', text: 'Corte, perfilado de bordes y recogida de la hierba, en visitas sueltas o periódicas.' },
-      { icon: 'scissors', title: 'Poda de setos y arbustos', text: 'Setos de laurel, aligustre o tuya, arbustos y árboles pequeños, con forma y altura a tu gusto.' },
-      { icon: 'zap', title: 'Desbroce de fincas y parcelas', text: 'Hierba alta, zarzas y maleza en fincas, prados, solares y caminos. Ideal antes del verano o para vender una parcela.' },
-      { icon: 'calendar', title: 'Mantenimiento mensual', text: 'Visitas fijas cada semana o cada quince días para que no tengas que preocuparte de nada. Sin permanencia.' },
-      { icon: 'home', title: 'Segundas residencias y alquileres', text: 'Dejamos lista la finca antes de que llegues o entre huéspedes, y te mandamos fotos del resultado.' },
-      { icon: 'sun', title: 'Limpieza y puesta a punto', text: 'Recogida de hojas, limpieza de caminos y patios, plantación y abonado ecológico para empezar la temporada.' },
-    ],
-    priceTitle: 'Precios de jardinería',
-    priceNote: 'Precios finales con IVA incluido y herramientas incluidas. Desplazamiento incluido en Villaviciosa, Gijón y concejos cercanos. Te damos presupuesto cerrado antes de empezar.',
-    prices: [
-      { name: 'Hora de jardinería', price: '19 €/hora', note: 'Mínimo 2 horas por visita' },
-      { name: 'Corte de césped (hasta 150 m²)', price: '35 €', note: 'Con perfilado de bordes y recogida' },
-      { name: 'Poda de setos', price: 'desde 3 €/m', note: 'Por metro lineal, hasta 2 m de alto. Mínimo 40 €' },
-      { name: 'Desbroce de hierba alta', price: 'desde 0,22 €/m²', note: 'Mínimo 60 €' },
-      { name: 'Desbroce de zarzas y maleza', price: 'desde 0,80 €/m²', note: 'Según el terreno, con presupuesto previo' },
-      { name: 'Mantenimiento Básico', price: '69 €/mes', note: '2 visitas al mes de unas 2 horas' },
-      { name: 'Mantenimiento Completo', price: '129 €/mes', note: '1 visita a la semana de unas 2 horas' },
-      { name: 'Retirada de restos vegetales', price: 'incluida', note: 'Un viaje pequeño por visita; viajes extra desde 20 €' },
-    ],
-    zones: ['Villaviciosa', 'Tazones', 'Rodiles y Selorio', 'Gijón', 'Colunga', 'Cabranes', 'Sariego', 'Nava', 'Siero'],
-    areas: ['Villaviciosa', 'Gijón', 'Colunga', 'Cabranes', 'Sariego', 'Nava', 'Siero'],
-    faqs: [
-      { q: '¿Cuánto cuesta un jardinero en Villaviciosa o Gijón?', a: 'La hora de jardinería cuesta 19 € con IVA incluido, con un mínimo de 2 horas por visita y las herramientas incluidas. Un corte de césped de hasta 150 m² cuesta 35 € y el mantenimiento mensual empieza en 69 € al mes.' },
-      { q: '¿Cuánto cuesta desbrozar una finca?', a: 'Desde 0,22 € por m² si es hierba alta y desde 0,80 € por m² si hay zarzas o maleza, con un mínimo de 60 €. Por ejemplo, una finca de 1.000 m² de hierba sale por unos 220 €. Si nos mandas fotos por WhatsApp te damos un precio cerrado.' },
-      { q: '¿Hay permanencia en el mantenimiento mensual?', a: 'No. Puedes darte de baja cuando quieras avisando con 30 días. En invierno, cuando la hierba crece menos, podemos espaciar las visitas.' },
-      { q: '¿Os lleváis los restos de la poda y el desbroce?', a: 'Sí. Un viaje pequeño de restos va incluido en cada visita. Si hay mucho volumen, como en un desbroce grande, te lo decimos en el presupuesto antes de empezar.' },
-      { q: '¿Fumigáis o tratáis plagas?', a: 'No aplicamos productos fitosanitarios. Para plagas o enfermedades de las plantas que necesiten tratamiento químico, te recomendamos una empresa especializada. Sí hacemos abonado y tratamientos ecológicos sencillos.' },
-      { q: '¿Podéis cuidar el jardín de mi casa de vacaciones o de mi alquiler?', a: 'Sí. Es uno de los trabajos que más hacemos: vamos aunque no estés, dejamos el jardín listo antes de que llegues o entre huéspedes y te mandamos fotos. Si alquilas por Airbnb, también podemos llevarte la gestión con nuestro servicio de co-anfitrión.' },
-    ],
-  },
-
   coanfitrion: {
     path: '/coanfitrion-airbnb',
     icon: 'key',
-    nav: 'Co-anfitrión Airbnb',
+    nav: 'Airbnb',
     card_title: 'Co-anfitrión Airbnb',
     card_text: 'Gestionamos tu piso o casa turística en Villaviciosa, Tazones y Gijón: anuncio, huéspedes, precios, check-in y limpieza.',
     title: 'Co-anfitrión Airbnb en Villaviciosa y Gijón | Gestión de pisos turísticos desde el 8 %',
