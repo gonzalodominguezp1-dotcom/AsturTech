@@ -7,6 +7,7 @@ import Areas from '../components/Areas.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
+import TechBackground from '../components/TechBackground.astro';
 import { site, telLink } from '../config/site';
 import { services } from '../data/services';
 import { otherServices } from '../data/other-services';
@@ -28,6 +29,7 @@ const faqs = [
   schema={[faqPage(faqs), website()]}
 >
   <section class="hero">
+    <TechBackground />
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="pill"><Icon name="map-pin" class="icon icon-sm" /> Villaviciosa · Gijón · Asturias</p>
@@ -76,6 +78,7 @@ const faqs = [
   </section>
 
   <section class="section section-dark" aria-labelledby="why-title">
+    <TechBackground tone="dark" />
     <div class="container">
       <p class="eyebrow">Por qué AsturTech</p>
       <h2 id="why-title" class="section-title">Un informático de confianza, de aquí</h2>

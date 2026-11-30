@@ -427,3 +427,12 @@ a.contact-item:hover { color: var(--ink); border-color: var(--ink); }
   .mobile-bar .btn { padding: .8rem; }
   body { padding-bottom: 76px; }
 }
+
+/* ---------- Fondo decorativo: red de nodos (TechBackground) ---------- */
+.hero, .page-hero, .section-dark, .cta-band { position: relative; isolation: isolate; overflow: hidden; }
+.hero > .container, .page-hero > .container, .section-dark > .container, .cta-band > .container { position: relative; z-index: 1; }
+.tech-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.tech-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* En fondos claros la red se concentra a la derecha para no estorbar al texto. */
+.tech-bg-light { -webkit-mask-image: linear-gradient(100deg, transparent 15%, #000 70%); mask-image: linear-gradient(100deg, transparent 15%, #000 70%); }
+@media (max-width: 900px) { .tech-bg-light { -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000 100%); mask-image: linear-gradient(180deg, transparent 30%, #000 100%); opacity: .7; } }
