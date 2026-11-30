@@ -327,6 +327,15 @@ address { font-style: normal; }
 .price-row small { color: var(--muted); }
 .price { flex: none; font-weight: 800; font-size: 1.1rem; color: var(--blue-600); }
 .form-note { margin-top: .9rem; font-size: .9rem; color: var(--muted); }
+.price-highlight {
+  display: flex; align-items: center; gap: .5rem; margin: 1.5rem 0 0; padding: .9rem 1.2rem; border-radius: var(--radius-sm);
+  background: rgb(20 184 166 / 10%); border: 1px solid rgb(20 184 166 / 35%); color: var(--ink); font-weight: 600;
+}
+.price-highlight .icon { flex: none; color: var(--teal-500); }
+.price-highlight + .price-table { margin-top: 1.25rem; }
+.price-subtitle { margin: 2.5rem 0 1rem; }
+span.chip:hover { border-color: var(--line); color: var(--ink); }
+@media (max-width: 520px) { .price-row { padding: 1rem; } .price-row .price { font-size: 1rem; } }
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; gap: .75rem; }

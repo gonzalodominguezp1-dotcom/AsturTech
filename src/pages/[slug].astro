@@ -7,10 +7,15 @@ import type { GetStaticPaths } from 'astro';
 import ServicePage from '../components/ServicePage.astro';
 import LocationPage from '../components/LocationPage.astro';
 import { services } from '../data/services';
+import { otherServices } from '../data/other-services';
 import { locations } from '../data/locations';
 
 export const getStaticPaths = (() => [
   ...Object.entries(services).map(([key, s]) => ({
+    params: { slug: s.path.slice(1) },
+    props: { kind: 'service' as const, key },
+  })),
+  ...Object.entries(otherServices).map(([key, s]) => ({
     params: { slug: s.path.slice(1) },
     props: { kind: 'service' as const, key },
   })),

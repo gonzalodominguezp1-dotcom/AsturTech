@@ -15,7 +15,7 @@ export const site = {
   phone: '+34667271021',
   phoneDisplay: '667 27 10 21',
   whatsapp: '34667271021',
-  email: 'mediterranianlifestyle@gmail.com',
+  email: 'service@asturtechinformatica.es',
   // Sin calle: trabajamos a domicilio (en Google, "empresa de servicios en zona").
   street: '',
   city: 'Villaviciosa',

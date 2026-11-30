@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { site, telLink, whatsappLink } from '../config/site';
 import { services } from '../data/services';
+import { otherServices } from '../data/other-services';
 import { locations } from '../data/locations';
 import { localBusiness, breadcrumbs, type Crumb } from '../lib/schema';
 
@@ -14,8 +15,9 @@ interface Props {
   crumbs?: Crumb[];
   schema?: object[];
   noindex?: boolean;
+  bodyClass?: string;
 }
-const { title, description, crumbs, schema = [], noindex = false } = Astro.props;
+const { title, description, crumbs, schema = [], noindex = false, bodyClass } = Astro.props;
 
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, '').replace(/\/index$/, '') || '/';
 const canonical = new URL(path, site.url).href;
@@ -51,7 +53,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
   <link rel="sitemap" href="/sitemap-index.xml" />
   {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
 </head>
-<body>
+<body class={bodyClass}>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header" data-header>
@@ -68,6 +70,9 @@ const current = (href: string) => (href === path ? 'page' : undefined);
       <nav class="main-nav" id="menu" aria-label="Principal" data-nav>
         <ul>
           {Object.values(services).map((s) => (
+            <li><a href={s.path} aria-current={current(s.path)}>{s.nav}</a></li>
+          ))}
+          {Object.values(otherServices).map((s) => (
             <li><a href={s.path} aria-current={current(s.path)}>{s.nav}</a></li>
           ))}
           <li class="has-sub">
@@ -100,7 +105,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
       <div>
         <h2 class="footer-title">Servicios</h2>
         <ul class="footer-links">
-          {Object.values(services).map((s) => <li><a href={s.path}>{s.card_title}</a></li>)}
+          {[...Object.values(services), ...Object.values(otherServices)].map((s) => <li><a href={s.path}>{s.card_title}</a></li>)}
         </ul>
       </div>
       <div>
