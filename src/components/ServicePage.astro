@@ -10,21 +10,24 @@ import Faq from './Faq.astro';
 import Cta from './Cta.astro';
 import { site, telLink, whatsappLink } from '../config/site';
 import { services } from '../data/services';
+import { otherServices } from '../data/other-services';
 import { locations } from '../data/locations';
 import { faqPage, service as serviceSchema, type Crumb } from '../lib/schema';
 
 interface Props {
   id: string;
 }
-const s = services[Astro.props.id];
+const isOther = Astro.props.id in otherServices;
+const s = isOther ? otherServices[Astro.props.id] : services[Astro.props.id];
 const crumbs: Crumb[] = [['Inicio', '/'], [s.card_title, s.path]];
-const allServices = Object.values(services);
+const allServices = [...Object.values(services), ...Object.values(otherServices)];
+const priceBlocks = [{ title: '', prices: s.prices, note: s.priceNote }, ...(s.extraPrices ?? [])];
 ---
 <Base
   title={s.title}
   description={s.description}
   crumbs={crumbs}
-  schema={[serviceSchema(s.card_title, s.description, s.path, ['Gijón', 'Villaviciosa', 'Asturias']), faqPage(s.faqs)]}
+  schema={[serviceSchema(s.card_title, s.description, s.path, s.areas ?? ['Gijón', 'Villaviciosa', 'Asturias']), faqPage(s.faqs)]}
 >
   <PageHero icon={s.icon} title={s.h1} lead={s.lead} crumbs={crumbs}>
     <a class="btn btn-primary btn-lg" href={telLink}><Icon name="phone" class="icon icon-sm" /> {site.phoneDisplay}</a>
@@ -47,16 +50,22 @@ const allServices = Object.values(services);
   <section class="section" aria-labelledby="price-title">
     <div class="container container-narrow">
       <p class="eyebrow">Tarifas</p>
-      <h2 id="price-title" class="section-title">Precios claros</h2>
-      <div class="price-table">
-        {s.prices.map((p) => (
-          <div class="price-row">
-            <div><strong>{p.name}</strong><small>{p.note}</small></div>
-            <span class="price">{p.price}</span>
+      <h2 id="price-title" class="section-title">{s.priceTitle ?? 'Precios claros'}</h2>
+      {s.highlight && <p class="price-highlight"><Icon name="star" class="icon icon-sm" /> {s.highlight}</p>}
+      {priceBlocks.map((b) => (
+        <>
+          {b.title && <h3 class="price-subtitle">{b.title}</h3>}
+          <div class="price-table">
+            {b.prices.map((p) => (
+              <div class="price-row">
+                <div><strong>{p.name}</strong><small>{p.note}</small></div>
+                <span class="price">{p.price}</span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <p class="form-note">{s.priceNote}</p>
+          <p class="form-note">{b.note}</p>
+        </>
+      ))}
     </div>
   </section>
 
@@ -64,14 +73,16 @@ const allServices = Object.values(services);
     <div class="container">
       <h2 class="section-title">Dónde ofrecemos este servicio</h2>
       <div class="chips">
-        {Object.values(locations).map((l) => (
-          <a class="chip" href={l.path}><Icon name="map-pin" class="icon icon-sm" /> {s.nav} en {l.name}</a>
-        ))}
+        {s.zones
+          ? s.zones.map((z) => <span class="chip"><Icon name="map-pin" class="icon icon-sm" /> {s.nav} en {z}</span>)
+          : Object.values(locations).map((l) => (
+              <a class="chip" href={l.path}><Icon name="map-pin" class="icon icon-sm" /> {s.nav} en {l.name}</a>
+            ))}
       </div>
     </div>
   </section>
 
-  <Faq faqs={s.faqs} heading={`Preguntas sobre ${s.card_title.toLowerCase()}`} />
+  <Faq faqs={s.faqs} heading={s.faqHeading ?? `Preguntas sobre ${s.card_title.toLowerCase()}`} />
 
   <section class="section section-alt">
     <div class="container">

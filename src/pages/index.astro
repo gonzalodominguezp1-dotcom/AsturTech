@@ -10,6 +10,7 @@ import Cta from '../components/Cta.astro';
 import TechBackground from '../components/TechBackground.astro';
 import { site, telLink } from '../config/site';
 import { services } from '../data/services';
+import { otherServices } from '../data/other-services';
 import { faqPage, website } from '../lib/schema';
 
 const faqs = [
@@ -67,6 +68,15 @@ const faqs = [
       <h2 id="services-title" class="section-title">Todo lo que necesitas de un informático, en un solo sitio</h2>
       <p class="section-lead">Para particulares, autónomos y empresas de Asturias. Si tiene enchufe o conexión a Internet, probablemente podamos ayudarte.</p>
       <ServicesGrid services={Object.values(services)} />
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="more-title">
+    <div class="container">
+      <p class="eyebrow">Más servicios</p>
+      <h2 id="more-title" class="section-title">También cuidamos de tu jardín y de tu Airbnb</h2>
+      <p class="section-lead">Para casas, fincas y viviendas turísticas de Villaviciosa, Tazones y Gijón. Un solo contacto de confianza para la informática, el jardín y la gestión de tu alquiler.</p>
+      <ServicesGrid services={Object.values(otherServices)} />
     </div>
   </section>
 

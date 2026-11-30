@@ -11,6 +11,15 @@ export interface Service {
   path: string; icon: IconName; nav: string; card_title: string; card_text: string;
   title: string; description: string; h1: string; lead: string; intro: string[];
   features: Feature[]; prices: Price[]; priceNote: string; faqs: Faq[];
+  /** Solo servicios no informáticos: zonas que se muestran (sin enlace) y bloques de precios extra. */
+  zones?: string[];
+  extraPrices?: { title: string; prices: Price[]; note: string }[];
+  /** Texto de la sección de precios (por defecto "Precios claros"). */
+  priceTitle?: string;
+  areas?: string[];
+  /** Aviso destacado encima de los precios (p. ej. oferta de lanzamiento). */
+  highlight?: string;
+  faqHeading?: string;
 }
 
 export const services: Record<string, Service> = {

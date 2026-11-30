@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { site, telLink, whatsappLink } from '../config/site';
 import { services } from '../data/services';
+import { otherServices } from '../data/other-services';
 import { locations } from '../data/locations';
 import { localBusiness, breadcrumbs, type Crumb } from '../lib/schema';
 
@@ -71,6 +72,14 @@ const current = (href: string) => (href === path ? 'page' : undefined);
             <li><a href={s.path} aria-current={current(s.path)}>{s.nav}</a></li>
           ))}
           <li class="has-sub">
+            <button type="button" aria-expanded="false" data-sub-toggle>Más servicios <Icon name="chevron" class="icon icon-sm" /></button>
+            <ul class="sub">
+              {Object.values(otherServices).map((s) => (
+                <li><a href={s.path} aria-current={current(s.path)}>{s.nav}</a></li>
+              ))}
+            </ul>
+          </li>
+          <li class="has-sub">
             <button type="button" aria-expanded="false" data-sub-toggle>Zonas <Icon name="chevron" class="icon icon-sm" /></button>
             <ul class="sub">
               {Object.values(locations).map((l) => (
@@ -100,7 +109,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
       <div>
         <h2 class="footer-title">Servicios</h2>
         <ul class="footer-links">
-          {Object.values(services).map((s) => <li><a href={s.path}>{s.card_title}</a></li>)}
+          {[...Object.values(services), ...Object.values(otherServices)].map((s) => <li><a href={s.path}>{s.card_title}</a></li>)}
         </ul>
       </div>
       <div>
