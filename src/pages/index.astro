@@ -8,10 +8,12 @@ import Testimonials from '../components/Testimonials.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import TechBackground from '../components/TechBackground.astro';
+import Figure from '../components/Figure.astro';
+import Photo from '../components/Photo.astro';
 import { site, telLink } from '../config/site';
 import { services } from '../data/services';
 import { otherServices } from '../data/other-services';
-import { faqPage, website } from '../lib/schema';
+import { faqPage, website, organization } from '../lib/schema';
 
 const tech = services['servicio-tecnico'];
 const web = services['desarrollo-web'];
@@ -26,7 +28,7 @@ const faqs = [
 <Base
   title="Informático en Villaviciosa y Gijón | AsturTech · Servicio técnico y desarrollo web"
   description="Informático a domicilio en Villaviciosa, Gijón y toda Asturias. Reparación de ordenadores, wifi, mantenimiento para empresas y desarrollo web para negocios. Precios claros y sin compromiso."
-  schema={[faqPage(faqs), website()]}
+  schema={[organization(), website(), faqPage(faqs)]}
 >
   <section class="hero">
     <TechBackground />
@@ -46,7 +48,8 @@ const faqs = [
         </ul>
       </div>
 
-      <div class="hero-visual">
+      <div class="hero-visual has-photo">
+        <Figure name="reparacion" eager ratio={0.8} sizes="(min-width: 960px) 520px, 100vw" tag="Servicio técnico" />
         <div class="rate-card">
           <div class="rate-card-head"><strong>Tarifas publicadas</strong><small>IVA incluido · particulares</small></div>
           <ul>
@@ -64,7 +67,7 @@ const faqs = [
       <p class="eyebrow">Servicios</p>
       <h2 id="services-title" class="section-title">Todo lo que necesitas de un informático, en un solo sitio</h2>
       <p class="section-lead">Para particulares, autónomos y empresas de Asturias. Si tiene enchufe o conexión a Internet, probablemente podamos ayudarte.</p>
-      <ServicesGrid services={Object.values(services)} />
+      <ServicesGrid services={Object.values(services)} photos />
     </div>
   </section>
 
@@ -92,12 +95,26 @@ const faqs = [
   </section>
 
   <Process />
+
+  <section class="photo-band reveal" aria-labelledby="band-title">
+    <Photo name="ria" sizes="100vw" ratio={0.5} />
+    <div class="container">
+      <span class="photo-tag">Villaviciosa · Asturias</span>
+      <h2 id="band-title">De aquí, y a un paso de tu casa</h2>
+      <p>Estamos en Villaviciosa. Vamos a domicilio por la comarca y Gijón, y en remoto llegamos a cualquier rincón de Asturias.</p>
+    </div>
+  </section>
+
   <Areas />
   <Testimonials />
 
   <section class="section" aria-labelledby="about-title">
     <div class="container container-narrow about">
-      <div class="about-mark"><img src="/img/logo.svg" alt="" width="72" height="72" /></div>
+      <div class="about-photos">
+        <span class="about-badge"><img src="/img/logo.svg" alt="" width="40" height="40" /></span>
+        <Figure name="taller" ratio={1.05} sizes="(min-width: 960px) 360px, 90vw" />
+        <Figure name="ssd" ratio={0.8} sizes="(min-width: 960px) 180px, 45vw" class="photo-small reveal-delay" />
+      </div>
       <div class="prose">
         <p class="eyebrow">Quién hay detrás</p>
         <h2 id="about-title">Servicio técnico informático en Gijón, Villaviciosa y Asturias</h2>

@@ -1,16 +1,22 @@
 ---
 import Icon from './Icon.astro';
+import Photo from './Photo.astro';
 import type { Service } from '../data/services';
+import type { PhotoKey } from '../data/photos';
 
 interface Props {
   services: Service[];
+  /** Muestra la foto de cada servicio (solo si todos tienen foto). */
+  photos?: boolean;
 }
-const { services } = Astro.props;
+const { services, photos = false } = Astro.props;
+const withPhotos = photos && services.every((s) => s.photo);
 ---
 <div class="grid grid-3">
-  {services.map((s) => (
-    <a class="card card-link" href={s.path}>
-      <span class="card-icon"><Icon name={s.icon} /></span>
+  {services.map((s, i) => (
+    <a class:list={['card card-link', withPhotos && 'has-photo reveal', withPhotos && i % 3 === 1 && 'reveal-delay']} href={s.path}>
+      {withPhotos && <span class="card-photo"><Photo name={s.photo as PhotoKey} sizes="(min-width: 960px) 360px, 100vw" ratio={0.625} /></span>}
+      {!withPhotos && <span class="card-icon"><Icon name={s.icon} /></span>}
       <h3>{s.card_title}</h3>
       <p>{s.card_text}</p>
       <span class="card-more">Ver servicio <Icon name="arrow" class="icon icon-sm" /></span>

@@ -17,7 +17,7 @@ export function localBusiness() {
     telephone: site.phone,
     email: site.email,
     image: abs('/img/og-image.png'),
-    logo: abs('/img/logo.svg'),
+    logo: { '@type': 'ImageObject', url: abs('/img/logo-512.png'), width: 512, height: 512 },
     priceRange: site.priceRange,
     address: {
       '@type': 'PostalAddress',
@@ -82,6 +82,21 @@ export function service(name: string, description: string, path: string, areas: 
   };
 }
 
+/** Organization: es lo que Google usa para el logo en los resultados de búsqueda. */
+export function organization() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': abs('/') + '#organizacion',
+    name: site.name,
+    url: abs('/'),
+    logo: abs('/img/logo-512.png'),
+    email: site.email,
+    telephone: site.phone,
+    ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+  };
+}
+
 export function website() {
   return {
     '@context': 'https://schema.org',
@@ -90,6 +105,6 @@ export function website() {
     url: abs('/'),
     name: site.name,
     inLanguage: 'es-ES',
-    publisher: { '@id': businessId },
+    publisher: { '@id': abs('/') + '#organizacion' },
   };
 }

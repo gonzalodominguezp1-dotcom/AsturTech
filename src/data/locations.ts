@@ -7,10 +7,14 @@ import type { Faq, Feature } from './services';
 export interface Location {
   path: string; name: string; title: string; description: string; h1: string; lead: string;
   intro: string[]; zones: string[]; highlights: Feature[]; faqs: Faq[]; nearby: string[];
+  /** Foto de la banda de paisaje (clave de src/data/photos.ts). */
+  photo?: string; photoTag?: string;
 }
 
 const data: Record<string, Location> = {
     "villaviciosa": {
+        "photo": "ria",
+        "photoTag": "Villaviciosa",
         "path": "/informatico-villaviciosa",
         "name": "Villaviciosa",
         "title": "Informático en Villaviciosa (Asturias) | Servicio técnico a domicilio",
@@ -78,6 +82,8 @@ const data: Record<string, Location> = {
         ]
     },
     "gijon": {
+        "photo": "gijon",
+        "photoTag": "Gijón / Xixón",
         "path": "/informatico-gijon",
         "name": "Gijón",
         "title": "Informático en Gijón | Reparación de ordenadores y servicio técnico",
@@ -148,6 +154,8 @@ const data: Record<string, Location> = {
         ]
     },
     "asturias": {
+        "photo": "playa",
+        "photoTag": "Asturias",
         "path": "/informatico-asturias",
         "name": "Asturias",
         "title": "Servicio técnico informático en Asturias | Informáticos a domicilio y en remoto",

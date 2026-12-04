@@ -1,0 +1,22 @@
+---
+/** Foto enmarcada que aparece suavemente al hacer scroll, con pie de foto opcional. */
+import Photo from './Photo.astro';
+import type { PhotoKey } from '../data/photos';
+interface Props {
+  name: PhotoKey;
+  caption?: string;
+  tag?: string; // etiqueta corta en mono, p. ej. "Villaviciosa"
+  ratio?: number;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { name, caption, tag, ratio = 0.75, sizes = '(min-width: 960px) 50vw, 100vw', class: cls, eager } = Astro.props;
+---
+<figure class:list={['photo', !eager && 'reveal', cls]}>
+  <div class="photo-frame">
+    <Photo name={name} ratio={ratio} sizes={sizes} eager={eager} />
+    {tag && <span class="photo-tag">{tag}</span>}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

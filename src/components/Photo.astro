@@ -1,0 +1,26 @@
+---
+import { photos, photoUrl, photoSrcset, type PhotoKey } from '../data/photos';
+interface Props {
+  name: PhotoKey;
+  sizes?: string;
+  ratio?: number; // alto / ancho (recorte)
+  class?: string;
+  eager?: boolean;
+}
+const { name, sizes = '100vw', ratio, class: cls, eager = false } = Astro.props;
+const p = photos[name];
+const widths = [480, 800, 1200, 1600, 2000];
+const w = 1200;
+---
+<img
+  class={cls}
+  src={photoUrl(p, w, ratio ? Math.round(w * ratio) : undefined)}
+  srcset={photoSrcset(p, widths, ratio)}
+  sizes={sizes}
+  width={w}
+  height={ratio ? Math.round(w * ratio) : undefined}
+  alt={p.alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding="async"
+/>
