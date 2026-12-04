@@ -22,10 +22,16 @@ export interface Service {
   faqHeading?: string;
   /** Estilo visual propio de la página (clase theme-<nombre> en <body>). */
   theme?: 'coral';
+  /** Foto de la tarjeta (clave de src/data/photos.ts). */
+  photo?: string;
+  /** Foto junto a la introducción de la página del servicio. */
+  introPhoto?: { name: string; caption: string; tag?: string };
 }
 
 export const services: Record<string, Service> = {
     "servicio-tecnico": {
+        "photo": "bateria",
+        "introPhoto": { "name": "domicilio", "caption": "Vamos a tu casa con las herramientas y te explicamos qué pasa con el equipo, sin tecnicismos.", "tag": "A domicilio" },
         "path": "/servicio-tecnico-informatico",
         "icon": "wrench",
         "nav": "Servicio técnico",
@@ -143,6 +149,8 @@ export const services: Record<string, Service> = {
         ]
     },
     "desarrollo-web": {
+        "photo": "bocetos",
+        "introPhoto": { "name": "escritorio", "caption": "Primero en papel, luego en pantalla: diseñamos la web pensando en lo que buscan tus clientes.", "tag": "Diseño web" },
         "path": "/desarrollo-web-negocios",
         "icon": "code",
         "nav": "Desarrollo web",
@@ -235,6 +243,8 @@ export const services: Record<string, Service> = {
         ]
     },
     "empresas": {
+        "photo": "negocio",
+        "introPhoto": { "name": "red", "caption": "Red ordenada, copias de seguridad y equipos al día: tu informática funcionando sin sobresaltos.", "tag": "Empresas" },
         "path": "/informatica-para-empresas",
         "icon": "building",
         "nav": "Empresas",

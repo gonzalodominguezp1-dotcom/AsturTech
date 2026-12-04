@@ -436,3 +436,65 @@ a.contact-item:hover { color: var(--ink); border-color: var(--ink); }
 /* En fondos claros la red se concentra a la derecha para no estorbar al texto. */
 .tech-bg-light { -webkit-mask-image: linear-gradient(100deg, transparent 5%, #000 60%); mask-image: linear-gradient(100deg, transparent 5%, #000 60%); }
 @media (max-width: 900px) { .tech-bg-light { -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000 100%); mask-image: linear-gradient(180deg, transparent 30%, #000 100%); opacity: .7; } }
+
+/* ---------- Fotos (aparecen al hacer scroll) ---------- */
+.photo { margin: 0; position: relative; }
+.photo-frame { position: relative; overflow: hidden; border-radius: 14px; background: var(--line); box-shadow: var(--shadow); isolation: isolate; }
+.photo-frame img { display: block; width: 100%; height: auto; filter: saturate(.88) contrast(1.03); }
+/* velo azul muy suave: unifica fotos de distintas fuentes con los colores de la marca */
+.photo-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(42 111 219 / 0%) 55%, rgb(22 34 46 / 28%)); mix-blend-mode: multiply; pointer-events: none; }
+.photo-tag {
+  position: absolute; left: 14px; bottom: 14px; z-index: 1;
+  font: 600 .72rem/1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase;
+  color: #fff; background: rgb(22 34 46 / 72%); backdrop-filter: blur(6px); padding: .45rem .6rem; border-radius: 6px;
+}
+.photo-tag::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: .45rem; border-radius: 50%; background: var(--orange); vertical-align: 1px; }
+.photo figcaption { margin-top: .7rem; font-size: .88rem; color: var(--muted); padding-left: .9rem; border-left: 2px solid var(--orange); }
+
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .reveal .photo-frame img { transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.js .reveal.is-in .photo-frame img { transform: none; }
+.js .reveal-delay { transition-delay: .15s; }
+.js .reveal-delay .photo-frame img { transition-delay: .15s; }
+
+/* Hero con foto + tarjeta de tarifas encima */
+.hero-visual.has-photo { position: relative; padding: 0 0 4.5rem 2.5rem; }
+.hero-visual.has-photo .photo-frame { border-radius: 18px; box-shadow: var(--shadow-lg); }
+.hero-visual.has-photo .rate-card { position: absolute; left: 0; bottom: 0; width: min(340px, 82%); }
+.hero-visual.has-photo .rate-card li { padding: .6rem 0; }
+.hero-visual.has-photo::before { content: ''; position: absolute; right: -14px; top: -14px; width: 46%; height: 52%; border: 2px solid var(--blue); border-radius: 20px; opacity: .35; z-index: -1; }
+@media (max-width: 900px) { .hero-visual.has-photo { padding: 0 0 0 0; max-width: 560px; } .hero-visual.has-photo .rate-card { position: relative; width: auto; margin: -3rem 1rem 0; } }
+
+/* Fotos en las tarjetas de servicio */
+.card-photo { margin: 0 -1.6rem 1.1rem; overflow: hidden; aspect-ratio: 16 / 10; background: var(--line); }
+.card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.88) contrast(1.03); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card-link:hover .card-photo img { transform: scale(1.04); }
+.card.has-photo { padding-top: 0; overflow: hidden; }
+
+/* Banda de paisaje a todo lo ancho */
+.photo-band { position: relative; min-height: clamp(320px, 46vw, 520px); display: flex; align-items: flex-end; overflow: hidden; color: #fff; background: var(--ink); }
+.photo-band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); }
+.photo-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(22 34 46 / 78%) 0%, rgb(22 34 46 / 35%) 55%, rgb(22 34 46 / 0%) 100%); }
+.photo-band .container { position: relative; z-index: 1; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.photo-band h2 { color: #fff; max-width: 16ch; font-size: clamp(1.9rem, 2.6vw + 1rem, 3rem); }
+.photo-band p { max-width: 34rem; color: #dbe4ee; font-size: 1.08rem; }
+.photo-band .photo-tag { position: static; display: inline-block; margin-bottom: 1rem; }
+.js .photo-band.reveal { opacity: 1; transform: none; }
+.js .photo-band.reveal > img { transform: scale(1.1); transition: transform 2.2s cubic-bezier(.2,.7,.2,1); }
+.js .photo-band.reveal .container { opacity: 0; transform: translateY(24px); transition: opacity .9s .25s, transform .9s .25s cubic-bezier(.2,.7,.2,1); }
+.js .photo-band.reveal.is-in > img { transform: none; }
+.js .photo-band.reveal.is-in .container { opacity: 1; transform: none; }
+
+/* Texto + foto lado a lado */
+.media-split { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.media-split.flip > :first-child { order: 2; }
+@media (max-width: 860px) { .media-split { grid-template-columns: 1fr; } .media-split.flip > :first-child { order: 0; } }
+
+/* Collage de "Quién hay detrás" */
+.about-photos { position: relative; padding: 0 2.5rem 3rem 0; }
+.about-photos .photo-small { position: absolute; right: 0; bottom: 0; width: 46%; }
+.about-photos .photo-small .photo-frame { border: 5px solid #fff; }
+.about-badge { position: absolute; left: -12px; top: -12px; z-index: 2; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.about-badge img { width: 40px; height: 40px; }
+.photo-band .band-line { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.6vw + 1rem, 2.2rem); line-height: 1.15; color: #fff; max-width: 20ch; margin: 0; }

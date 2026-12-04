@@ -46,11 +46,20 @@ const current = (href: string) => (href === path ? 'page' : undefined);
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AsturTech, informático en Villaviciosa y Gijón" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <meta name="theme-color" content="#edf3fb" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/img/icon-96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <script is:inline>document.documentElement.classList.add('js');</script>
   {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
 </head>
 <body class={bodyClass}>
@@ -147,6 +156,17 @@ const current = (href: string) => (href === path ? 'page' : undefined);
   </div>
 
   <script>
+    // Fotos y bloques que aparecen suavemente al bajar.
+    const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-in'));
+    }
+
     const header = document.querySelector<HTMLElement>('[data-header]');
     const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
     const nav = document.querySelector<HTMLElement>('[data-nav]');

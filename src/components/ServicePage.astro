@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import '../styles/theme-coral.css';
 import Icon from './Icon.astro';
 import PageHero from './PageHero.astro';
+import Figure from './Figure.astro';
+import type { PhotoKey } from '../data/photos';
 import FeatureCards from './FeatureCards.astro';
 import ServicesGrid from './ServicesGrid.astro';
 import Process from './Process.astro';
@@ -37,9 +39,16 @@ const priceBlocks = [{ title: '', prices: s.prices, note: s.priceNote }, ...(s.e
   </PageHero>
 
   <section class="section">
-    <div class="container container-narrow prose">
-      {s.intro.map((p) => <p>{p}</p>)}
-    </div>
+    {s.introPhoto ? (
+      <div class="container media-split">
+        <div class="prose">{s.intro.map((p) => <p>{p}</p>)}</div>
+        <Figure name={s.introPhoto.name as PhotoKey} caption={s.introPhoto.caption} tag={s.introPhoto.tag} ratio={0.8} />
+      </div>
+    ) : (
+      <div class="container container-narrow prose">
+        {s.intro.map((p) => <p>{p}</p>)}
+      </div>
+    )}
   </section>
 
   <section class="section section-alt" aria-labelledby="feat-title">

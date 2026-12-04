@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import PageHero from './PageHero.astro';
+import Photo from './Photo.astro';
+import type { PhotoKey } from '../data/photos';
 import FeatureCards from './FeatureCards.astro';
 import ServicesGrid from './ServicesGrid.astro';
 import Process from './Process.astro';
@@ -44,6 +46,16 @@ const allServices = Object.values(services);
       </aside>
     </div>
   </section>
+
+  {l.photo && (
+    <section class="photo-band reveal">
+      <Photo name={l.photo as PhotoKey} sizes="100vw" ratio={0.5} />
+      <div class="container">
+        <span class="photo-tag">{l.photoTag ?? l.name}</span>
+        <p class="band-line">Informático a domicilio y en remoto en {l.name}</p>
+      </div>
+    </section>
+  )}
 
   <section class="section section-alt">
     <div class="container">
