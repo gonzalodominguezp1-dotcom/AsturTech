@@ -199,9 +199,9 @@ export const services: Record<string, Service> = {
         "priceNote": "Precios sin IVA (+21 %). Te damos presupuesto cerrado tras una primera reunión gratuita.",
         "prices": [
             {
-                "name": "Web profesional (hasta 5 secciones)",
-                "price": "desde 550 €",
-                "note": "Diseño a medida + SEO local básico"
+                "name": "Web básica de presentación (hasta 5 secciones)",
+                "price": "desde 350 €",
+                "note": "Diseño a medida + SEO local básico, sin base de datos. Con reservas, área de clientes o contenido que gestionas tú, a presupuesto"
             },
             {
                 "name": "Tienda online",
@@ -222,7 +222,7 @@ export const services: Record<string, Service> = {
         "faqs": [
             {
                 "q": "¿Cuánto cuesta una página web para un negocio en Asturias?",
-                "a": "Una web profesional de presentación parte de 550 € + IVA y una tienda online de 1.600 € + IVA. Te damos un presupuesto cerrado después de una primera reunión gratuita en la que vemos qué necesitas."
+                "a": "Una web básica de presentación (sin base de datos) parte de 350 € + IVA y una tienda online de 1.600 € + IVA. Si necesitas reservas, área de clientes u otras funciones con base de datos, lo presupuestamos a medida. Te damos un presupuesto cerrado después de una primera reunión gratuita en la que vemos qué necesitas."
             },
             {
                 "q": "¿Cuánto se tarda en tener la web lista?",
